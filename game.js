@@ -121,7 +121,6 @@
     // exit door
     rect(exit.x,exit.y,exit.w,exit.h,powered&&player.hasCard?"#71927b":"#465452");rect(exit.x+5,exit.y+5,exit.w-10,exit.h-10,"#253331");rect(exit.x+30,exit.y+20,4,5,"#d4c68b");
     lamps.forEach((l,i)=>{const on=powered||Math.sin(elapsed*(2.2+i*.4)+i)>-.35;rect(l.x-10,l.y-3,20,6,on?"#d9e7b9":"#4a5550");});
-    drawPlayer();
   }
   // Draw darkness on a separate layer. Clearing the main canvas would erase the world itself.
   const lightCanvas=document.createElement("canvas");
@@ -130,19 +129,19 @@
   function drawLighting(){
     lctx.clearRect(0,0,W,H);
     lctx.globalCompositeOperation="source-over";
-    lctx.fillStyle="rgba(3,8,10,.72)";
+    lctx.fillStyle="rgba(3,8,10,.42)";
     lctx.fillRect(0,0,W,H);
     lctx.globalCompositeOperation="destination-out";
-    const ambient=lctx.createRadialGradient(player.x,player.y,4,player.x,player.y,player.flashlight?112:54);
+    const ambient=lctx.createRadialGradient(player.x,player.y,4,player.x,player.y,player.flashlight?158:78);
     ambient.addColorStop(0,"rgba(0,0,0,.98)");
     ambient.addColorStop(.55,"rgba(0,0,0,.88)");
     ambient.addColorStop(1,"rgba(0,0,0,0)");
-    lctx.fillStyle=ambient;lctx.beginPath();lctx.arc(player.x,player.y,player.flashlight?112:54,0,Math.PI*2);lctx.fill();
+    lctx.fillStyle=ambient;lctx.beginPath();lctx.arc(player.x,player.y,player.flashlight?158:78,0,Math.PI*2);lctx.fill();
     if(player.flashlight){
-      const reach=350,a=player.angle,spread=.72;
+      const reach=430,a=player.angle,spread=1.02;
       const beam=lctx.createRadialGradient(player.x,player.y,8,player.x,player.y,reach);
       beam.addColorStop(0,"rgba(0,0,0,1)");
-      beam.addColorStop(.62,"rgba(0,0,0,.98)");
+      beam.addColorStop(.68,"rgba(0,0,0,.96)");
       beam.addColorStop(1,"rgba(0,0,0,0)");
       lctx.fillStyle=beam;lctx.beginPath();lctx.moveTo(player.x,player.y);
       lctx.arc(player.x,player.y,reach,a-spread,a+spread);lctx.closePath();lctx.fill();
@@ -152,12 +151,14 @@
       const lamp=lamps[i],on=powered||Math.sin(elapsed*(2.2+i*.4)+i)>-.35;
       if(on){
         const glow=lctx.createRadialGradient(lamp.x,lamp.y,2,lamp.x,lamp.y,95);
-        glow.addColorStop(0,"rgba(0,0,0,.78)");glow.addColorStop(1,"rgba(0,0,0,0)");
+        glow.addColorStop(0,"rgba(0,0,0,.92)");glow.addColorStop(1,"rgba(0,0,0,0)");
         lctx.fillStyle=glow;lctx.beginPath();lctx.arc(lamp.x,lamp.y,95,0,Math.PI*2);lctx.fill();
       }
     }
     lctx.globalCompositeOperation="source-over";
     ctx.drawImage(lightCanvas,0,0);
+    // Keep the player readable above the darkness layer.
+    drawPlayer();
   }
   function prompt(){
     const near=(o,r=48)=>Math.hypot(player.x-o.x,player.y-o.y)<r;
