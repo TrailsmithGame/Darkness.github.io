@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d12">
+  <title>DARKNESS — прототип</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="DARKNESS — главная">
+        <span class="brand-mark">D</span>
+        <span>DARKNESS<span class="brand-sub">SURVIVAL PROJECT</span></span>
+      </a>
+      <span class="version">BUILD 0.1 · PROTOTYPE</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> РАННИЙ ПРОТОТИП</div>
+      <h1>НЕ ВСЁ,<br><em>ЧТО ВО ТЬМЕ</em><br>МОЛЧИТ.</h1>
+      <p class="intro">Исследуй заброшенный комплекс, береги силы и найди ключ-карту. Здесь свет — твой главный ориентир.</p>
+
+      <aside class="warning" aria-label="Предупреждение">
+        <div class="warning-icon">!</div>
+        <div>
+          <strong>ПРЕДУПРЕЖДЕНИЕ ДЛЯ ИГРОКОВ</strong>
+          <p>Это ранняя тестовая версия. Возможны ошибки, неожиданные сбои и незавершённые механики. Игра содержит тёмные сцены и контрастные световые эффекты. Если такой визуальный стиль вызывает дискомфорт, не продолжайте игру. Запускайте прототип на своё усмотрение.</p>
+        </div>
+      </aside>
+
+      <div class="actions">
+        <button id="launchBtn" class="primary-btn">ЗАПУСТИТЬ ПРОТОТИП <span>↗</span></button>
+        <span class="local-note">БЕЗ УСТАНОВКИ · РАБОТАЕТ В БРАУЗЕРЕ</span>
+      </div>
+    </section>
+
+    <section class="game-section" id="gameSection" hidden>
+      <div class="game-heading">
+        <div>
+          <div class="eyebrow">ТЕСТОВАЯ СЕССИЯ / 001</div>
+          <h2>ЗАБРОШЕННЫЙ КОМПЛЕКС</h2>
+        </div>
+        <button id="closeBtn" class="quiet-btn">ВЫЙТИ ИЗ ИГРЫ ×</button>
+      </div>
+      <div class="game-frame">
+        <div class="hud">
+          <div class="health-wrap">
+            <span class="hud-label">СОСТОЯНИЕ</span>
+            <div class="health-track"><div id="healthBar" class="health-bar"></div></div>
+            <span id="healthText" class="hud-value">100%</span>
+          </div>
+          <div class="objective"><span class="hud-label">ЗАДАЧА</span><strong id="objectiveText">НАЙТИ КЛЮЧ-КАРТУ</strong></div>
+          <div class="light-status"><span class="hud-label">ФОНАРИК</span><strong id="lightText">ВКЛЮЧЁН</strong></div>
+        </div>
+        <canvas id="gameCanvas" width="960" height="600" aria-label="Игровая область"></canvas>
+        <div id="gameOverlay" class="game-overlay" hidden>
+          <div class="overlay-card">
+            <div class="eyebrow">СЕССИЯ ЗАВЕРШЕНА</div>
+            <h3 id="overlayTitle">КЛЮЧ-КАРТА НАЙДЕНА</h3>
+            <p id="overlayText">Ты выполнил основную задачу прототипа.</p>
+            <button id="restartBtn" class="primary-btn">ИГРАТЬ СНОВА ↻</button>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> или стрелки — движение</span>
+        <span><kbd>F</kbd> — фонарик</span>
+        <span><kbd>R</kbd> — начать заново</span>
+      </div>
+      <p class="mobile-hint">На сенсорном экране можно управлять персонажем кнопками ниже.</p>
+      <div class="touch-controls" aria-label="Сенсорное управление">
+        <div class="dpad">
+          <button data-dir="up" aria-label="Вверх">▲</button>
+          <div><button data-dir="left" aria-label="Влево">◀</button><button data-dir="down" aria-label="Вниз">▼</button><button data-dir="right" aria-label="Вправо">▶</button></div>
+        </div>
+        <button id="touchLight" class="touch-light">ФОНАРИК</button>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <article><span class="card-number">01 / ЦЕЛЬ</span><h3>Найди выход</h3><p>Исследуй коридоры и отыщи ключ-карту, отмеченную слабым свечением.</p></article>
+      <article><span class="card-number">02 / РЕСУРС</span><h3>Следи за здоровьем</h3><p>Не задерживайся в опасных зонах. В этой версии здоровье постепенно уменьшается.</p></article>
+      <article><span class="card-number">03 / СВЕТ</span><h3>Используй фонарик</h3><p>Включай и выключай свет, чтобы ориентироваться в пространстве.</p></article>
+    </section>
+
+    <footer><span>DARKNESS · EXPERIMENTAL BUILD</span><span>Создано как учебный игровой прототип</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
