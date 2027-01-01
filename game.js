@@ -2,6 +2,7 @@
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d");
   const launchBtn = document.getElementById("launchBtn");
+  const navLaunch = document.getElementById("navLaunch");
   const gameSection = document.getElementById("gameSection");
   const closeBtn = document.getElementById("closeBtn");
   const restartBtn = document.getElementById("restartBtn");
@@ -188,6 +189,7 @@
     gameSection.scrollIntoView({behavior:"smooth",block:"start"});
   }
   launchBtn.addEventListener("click",start);
+  navLaunch.addEventListener("click",e=>{e.preventDefault();start();});
   restartBtn.addEventListener("click",start);
   closeBtn.addEventListener("click",()=>{running=false;cancelAnimationFrame(animationId);gameSection.hidden=true;launchBtn.focus();});
   window.addEventListener("keydown",e=>{
