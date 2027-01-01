@@ -32,7 +32,7 @@
         <p class="hero-kicker">SURVIVAL EXPERIENCE / 001</p>
         <h1>DARK<span>NESS</span></h1>
         <div class="hero-rule"><span></span><b>THE FACILITY IS STILL ALIVE</b></div>
-        <p class="hero-copy">Ты оказался внутри заброшенного комплекса. Связи нет. Ресурсы ограничены. Найди ключ-карту и постарайся выбраться — пока не погас последний свет.</p>
+        <p class="hero-copy">Ты оказался внутри заброшенного комплекса. Связи нет. Ресурсы ограничены. Найди предохранитель, восстанови питание, забери ключ-карту и открой выход.</p>
         <div class="hero-actions">
           <button id="launchBtn" class="primary-btn">ВОЙТИ В КОМПЛЕКС <span>↗</span></button>
           <a class="text-link" href="#brief">ИССЛЕДОВАТЬ ПРОЕКТ <span>↓</span></a>
@@ -45,7 +45,7 @@
       <div class="section-heading"><div><span class="section-index">01 / THE SITUATION</span><h2>ОБЪЕКТ<br><em>ПОКИНУТ.</em></h2></div><p>Но это не значит, что здесь ничего не осталось.</p></div>
       <div class="brief-layout">
         <div class="brief-image"><div class="image-label">CAM_04 / LIVE FEED</div><div class="image-crosshair">+</div><div class="image-caption">ЗАПИСЬ ПОВРЕЖДЕНА</div></div>
-        <div class="brief-copy"><span class="micro-label">ОБСТАНОВКА НЕИЗВЕСТНА</span><h3>Каждый коридор<br>может стать ловушкой.</h3><p>Старые системы работают с перебоями. Свет то появляется, то исчезает. Пространство вокруг скрыто во тьме, а единственный ориентир — твой фонарик.</p><p>Исследуй территорию, следи за состоянием и найди ключ-карту. Это только начало.</p><div class="brief-facts"><div><b>01</b><span>ИССЛЕДОВАНИЕ</span></div><div><b>02</b><span>ОГРАНИЧЕННЫЕ РЕСУРСЫ</span></div><div><b>03</b><span>НЕСТАБИЛЬНАЯ СРЕДА</span></div></div></div>
+        <div class="brief-copy"><span class="micro-label">ОБСТАНОВКА НЕИЗВЕСТНА</span><h3>Каждый коридор<br>может стать ловушкой.</h3><p>Старые системы работают с перебоями. Чтобы выбраться, придётся найти предохранитель, запустить генератор и добраться до ключ-карты.</p><p>Исследуй территорию, следи за состоянием и найди ключ-карту. Это только начало.</p><div class="brief-facts"><div><b>01</b><span>ИССЛЕДОВАНИЕ</span></div><div><b>02</b><span>ОГРАНИЧЕННЫЕ РЕСУРСЫ</span></div><div><b>03</b><span>НЕСТАБИЛЬНАЯ СРЕДА</span></div></div></div>
       </div>
     </section>
 
@@ -60,7 +60,7 @@
         <canvas id="gameCanvas" width="960" height="600" aria-label="Игровая область"></canvas>
         <div id="gameOverlay" class="game-overlay" hidden><div class="overlay-card"><div class="eyebrow">СЕССИЯ ЗАВЕРШЕНА</div><h3 id="overlayTitle">КЛЮЧ-КАРТА НАЙДЕНА</h3><p id="overlayText">Ты выполнил основную задачу прототипа.</p><button id="restartBtn" class="primary-btn">ПОВТОРИТЬ ЗАХОД ↻</button></div></div>
       </div>
-      <div class="controls"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> или стрелки — движение</span><span><kbd>F</kbd> — фонарик</span><span><kbd>R</kbd> — начать заново</span></div>
+      <div class="controls"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> или стрелки — движение</span><span><kbd>F</kbd> — фонарик</span><span><kbd>E</kbd> — взаимодействие</span><span><kbd>R</kbd> — начать заново</span></div>
       <p class="mobile-hint">На сенсорном экране можно управлять персонажем кнопками ниже.</p>
       <div class="touch-controls" aria-label="Сенсорное управление"><div class="dpad"><button data-dir="up" aria-label="Вверх">▲</button><div><button data-dir="left" aria-label="Влево">◀</button><button data-dir="down" aria-label="Вниз">▼</button><button data-dir="right" aria-label="Вправо">▶</button></div></div><button id="touchLight" class="touch-light">ФОНАРИК</button></div>
     </section>
