@@ -123,11 +123,41 @@
     lamps.forEach((l,i)=>{const on=powered||Math.sin(elapsed*(2.2+i*.4)+i)>-.35;rect(l.x-10,l.y-3,20,6,on?"#d9e7b9":"#4a5550");});
     drawPlayer();
   }
+  // Draw darkness on a separate layer. Clearing the main canvas would erase the world itself.
+  const lightCanvas=document.createElement("canvas");
+  lightCanvas.width=W;lightCanvas.height=H;
+  const lctx=lightCanvas.getContext("2d");
   function drawLighting(){
-    ctx.save();ctx.fillStyle="rgba(0,0,0,.91)";ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation="destination-out";
-    const ambient=ctx.createRadialGradient(player.x,player.y,5,player.x,player.y,player.flashlight?76:34);ambient.addColorStop(0,"rgba(0,0,0,.96)");ambient.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=ambient;ctx.beginPath();ctx.arc(player.x,player.y,player.flashlight?76:34,0,Math.PI*2);ctx.fill();
-    if(player.flashlight){const reach=270,a=player.angle,spread=.58;const g=ctx.createRadialGradient(player.x,player.y,10,player.x,player.y,reach);g.addColorStop(0,"rgba(0,0,0,.98)");g.addColorStop(.72,"rgba(0,0,0,.84)");g.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(player.x,player.y);ctx.arc(player.x,player.y,reach,a-spread,a+spread);ctx.closePath();ctx.fill();}
-    ctx.restore();
+    lctx.clearRect(0,0,W,H);
+    lctx.globalCompositeOperation="source-over";
+    lctx.fillStyle="rgba(3,8,10,.72)";
+    lctx.fillRect(0,0,W,H);
+    lctx.globalCompositeOperation="destination-out";
+    const ambient=lctx.createRadialGradient(player.x,player.y,4,player.x,player.y,player.flashlight?112:54);
+    ambient.addColorStop(0,"rgba(0,0,0,.98)");
+    ambient.addColorStop(.55,"rgba(0,0,0,.88)");
+    ambient.addColorStop(1,"rgba(0,0,0,0)");
+    lctx.fillStyle=ambient;lctx.beginPath();lctx.arc(player.x,player.y,player.flashlight?112:54,0,Math.PI*2);lctx.fill();
+    if(player.flashlight){
+      const reach=350,a=player.angle,spread=.72;
+      const beam=lctx.createRadialGradient(player.x,player.y,8,player.x,player.y,reach);
+      beam.addColorStop(0,"rgba(0,0,0,1)");
+      beam.addColorStop(.62,"rgba(0,0,0,.98)");
+      beam.addColorStop(1,"rgba(0,0,0,0)");
+      lctx.fillStyle=beam;lctx.beginPath();lctx.moveTo(player.x,player.y);
+      lctx.arc(player.x,player.y,reach,a-spread,a+spread);lctx.closePath();lctx.fill();
+    }
+    // Nearby working lamps add soft pools of light, even when the flashlight is off.
+    for(let i=0;i<lamps.length;i++){
+      const lamp=lamps[i],on=powered||Math.sin(elapsed*(2.2+i*.4)+i)>-.35;
+      if(on){
+        const glow=lctx.createRadialGradient(lamp.x,lamp.y,2,lamp.x,lamp.y,95);
+        glow.addColorStop(0,"rgba(0,0,0,.78)");glow.addColorStop(1,"rgba(0,0,0,0)");
+        lctx.fillStyle=glow;lctx.beginPath();lctx.arc(lamp.x,lamp.y,95,0,Math.PI*2);lctx.fill();
+      }
+    }
+    lctx.globalCompositeOperation="source-over";
+    ctx.drawImage(lightCanvas,0,0);
   }
   function prompt(){
     const near=(o,r=48)=>Math.hypot(player.x-o.x,player.y-o.y)<r;
