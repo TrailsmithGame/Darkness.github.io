@@ -124,3 +124,14 @@
   .objective strong{overflow-wrap:anywhere}
   .dpad button,.touch-light{min-height:48px;min-width:48px}
 }
+
+
+/* Pixel-art game rendering */
+#gameCanvas{image-rendering:pixelated;image-rendering:crisp-edges}
+.touch-controls{gap:10px;flex-wrap:wrap}
+#touchInteract{border-color:#8ba995;background:#26372f;color:#e4f0e5}
+@media(max-width:760px){
+  .touch-controls{align-items:center}
+  .dpad button,.touch-light{min-width:48px;min-height:48px;padding:12px}
+  #touchInteract{font-size:9px}
+}
