@@ -54,7 +54,7 @@
     const near=(o,r=42)=>Math.hypot(player.x-o.x,player.y-o.y)<r;
     if(near(items.fuse)&&!player.hasFuse){player.hasFuse=true;items.fuse.taken=true;updateHud();return;}
     const gen={x:830,y:510};
-    if(near(gen)&&player.hasFuse&&!powered){powered=true;updateHud();return;}
+    if(near(gen,82)&&player.hasFuse&&!powered){powered=true;updateHud();return;}
     if(near(items.card)&&powered&&!player.hasCard){player.hasCard=true;items.card.taken=true;updateHud();return;}
     if(near({x:900,y:535},65)&&player.hasCard&&powered){finish(true);return;}
   }
@@ -184,7 +184,19 @@
   window.addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))e.preventDefault();if(k==="f"&&!e.repeat&&running){player.flashlight=!player.flashlight;updateHud();}if(k==="e"&&!e.repeat)interact();if(k==="r"&&!e.repeat&&running)start();keys.add(k);});
   window.addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));window.addEventListener("blur",()=>keys.clear());
   touchLight.addEventListener("click",()=>{if(running){player.flashlight=!player.flashlight;updateHud();}});
-  document.querySelectorAll("[data-dir]").forEach(btn=>{const d=btn.dataset.dir;const down=e=>{e.preventDefault();touch[d]=true;};const up=e=>{e.preventDefault();touch[d]=false;};btn.addEventListener("pointerdown",down);["pointerup","pointercancel","pointerleave"].forEach(ev=>btn.addEventListener(ev,up));});
+  // Robust touch controls: capture the pointer so movement remains active while a finger drifts.
+  document.querySelectorAll("[data-dir]").forEach(btn=>{
+    const d=btn.dataset.dir;
+    const down=e=>{e.preventDefault();touch[d]=true;try{btn.setPointerCapture(e.pointerId);}catch(_){}};
+    const up=e=>{e.preventDefault();touch[d]=false;};
+    btn.addEventListener("pointerdown",down);
+    btn.addEventListener("pointerup",up);
+    btn.addEventListener("pointercancel",up);
+    btn.addEventListener("lostpointercapture",()=>{touch[d]=false;});
+    btn.addEventListener("contextmenu",e=>e.preventDefault());
+  });
+  window.addEventListener("pointerup",()=>{for(const d in touch)touch[d]=false;});
+  window.addEventListener("blur",()=>{for(const d in touch)touch[d]=false;});
   // Add an interaction button for phones without changing the page structure.
   const touchControls=document.querySelector(".touch-controls");
   if(touchControls&&!$("touchInteract")){const b=document.createElement("button");b.id="touchInteract";b.className="touch-light";b.textContent="ДЕЙСТВИЕ";b.addEventListener("click",interact);touchControls.appendChild(b);}
