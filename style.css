@@ -31,3 +31,61 @@
 @media(max-width:760px){
   .hero-image{background-position:center,center,58% center}
 }
+
+/* CINEMATIC PASS 02 — stronger practical lights, volumetric shafts and reflections. */
+.hero-image{
+  background:
+    radial-gradient(ellipse at 74% 34%,rgba(205,228,204,.34) 0%,rgba(143,179,160,.14) 13%,transparent 38%),
+    linear-gradient(90deg,rgba(4,8,10,.91) 0%,rgba(4,8,10,.65) 30%,rgba(4,8,10,.12) 67%,rgba(4,8,10,.02) 100%),
+    linear-gradient(0deg,rgba(4,8,10,.78) 0%,transparent 43%,rgba(4,8,10,.06) 100%),
+    url("facility.webp") center 52% / cover no-repeat;
+  filter:saturate(1.18) contrast(1.08);
+}
+.hero-image:before{
+  background:
+    linear-gradient(90deg,rgba(4,8,10,.82) 0%,rgba(4,8,10,.55) 32%,rgba(4,8,10,.08) 69%,transparent 100%),
+    linear-gradient(0deg,rgba(4,8,10,.72) 0%,transparent 42%,rgba(4,8,10,.02) 100%);
+}
+.hero-image:after{
+  content:"";
+  position:absolute;inset:-8%;z-index:2;pointer-events:none;
+  background:
+    conic-gradient(from 249deg at 73% 25%,transparent 0deg,rgba(197,224,206,.10) 5deg,transparent 14deg,transparent 26deg,rgba(197,224,206,.07) 31deg,transparent 40deg),
+    radial-gradient(ellipse at 73% 24%,rgba(218,238,218,.24),rgba(170,206,181,.09) 13%,transparent 36%),
+    linear-gradient(105deg,transparent 53%,rgba(196,224,205,.055) 61%,transparent 70%);
+  mix-blend-mode:screen;opacity:.9;animation:shaft-drift 13s ease-in-out infinite alternate;
+}
+@keyframes shaft-drift{from{transform:translate3d(-1%,0,0);opacity:.62}to{transform:translate3d(1.5%,1%,0);opacity:1}}
+.ceiling-light{
+  z-index:3;height:9px;background:#e4f4d7;
+  box-shadow:0 0 8px 3px #e1f4d9,0 0 28px 12px #c8edc2a8,0 0 105px 42px #a6d5b66b;
+  animation:lamp-flicker 7.4s infinite,light-bloom 4.8s ease-in-out infinite alternate;
+}
+.light-a{left:71%;top:18%;width:94px}
+.light-b{left:83%;top:37%;width:56px;animation-delay:-2.8s,-1.3s}
+.light-c{left:61%;top:54%;width:40px;animation-delay:-5.1s,-2.2s}
+@keyframes light-bloom{from{box-shadow:0 0 7px 2px #e1f4d9,0 0 24px 9px #c8edc27d,0 0 70px 25px #a6d5b644}to{box-shadow:0 0 12px 5px #f1ffe9,0 0 42px 18px #c8edc2b8,0 0 140px 58px #a6d5b68a}}
+.hero-vignette{box-shadow:inset 0 0 130px 25px rgba(2,4,5,.55)}
+.hero-content{ text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.hero h1{text-shadow:0 4px 18px #000b,0 0 70px rgba(197,220,200,.12)}
+.brief-image{
+  background:
+    radial-gradient(ellipse at 57% 28%,rgba(216,239,213,.28),transparent 33%),
+    linear-gradient(0deg,rgba(4,8,10,.48),rgba(4,8,10,.02) 55%,rgba(4,8,10,.08)),
+    url("facility.webp") center 58% / cover no-repeat;
+  box-shadow:0 18px 70px rgba(0,0,0,.3),inset 0 0 55px rgba(3,7,8,.35);
+}
+.brief-image:after{
+  background:
+    linear-gradient(0deg,rgba(4,8,10,.36),transparent 65%),
+    radial-gradient(ellipse at 58% 28%,rgba(207,233,207,.16),transparent 38%);
+}
+.brief-image .image-crosshair{text-shadow:0 0 12px #d7f5d5,0 0 30px #b7e8c2}
+.warning-section p{max-width:760px}
+@media(max-width:760px){
+  .hero-image{background-position:center,center,center,58% center}
+  .hero-image:after{opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-image:after,.ceiling-light{animation:none}
+}
